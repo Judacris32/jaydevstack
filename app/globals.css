@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens as RGB channels so Tailwind opacity modifiers work */
+:root {
+  --bg: 255 251 247;      /* warm white */
+  --bg-alt: 255 244 236;  /* cream */
+  --card: 255 255 255;
+  --fg: 11 10 20;         /* deep night */
+  --muted: 84 78 102;
+  --accent: 124 58 237;   /* violet for accent words on light */
+  --line: 11 10 20;
+  --marker: 255 158 94;
+  --header-h: 76px;
+  color-scheme: light;
+}
+.dark {
+  --bg: 11 10 20;
+  --bg-alt: 20 18 31;
+  --card: 24 21 36;
+  --fg: 255 244 236;
+  --muted: 184 176 202;
+  --accent: 201 182 255;
+  --line: 255 244 236;
+  --marker: 255 106 0;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+  body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { @apply font-display font-bold; }
+  ::selection { background: #FF6A00; color: #0B0A14; }
+  :focus-visible { outline: 2px solid #FF6A00; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  .hairline { border-color: rgb(var(--line) / 0.1); }
+  .divide-hairline > * + * { border-color: rgb(var(--line) / 0.1); }
+
+  /* Kicker: small label with short rules either side */
+  .kicker {
+    @apply inline-flex items-center gap-3 font-display text-[0.78rem] font-bold uppercase tracking-[0.22em];
+  }
+  .kicker::before, .kicker::after { content: ''; width: 28px; height: 1.5px; background: currentColor; opacity: 0.55; }
+
+  /* Accent words */
+  .accent-serif { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; }
+  .accent-glow {
+    background: linear-gradient(100deg, #FF6A00 0%, #FF8A3D 50%, #FFB27A 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.06em;
+  }
+
+  /* Footer links: colour shift, small nudge and an underline that sweeps in from the left */
+  .link-sweep {
+    position: relative; display: inline-flex; align-items: center; gap: 0.4em;
+    transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-sweep::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px;
+    background: linear-gradient(90deg, #FF6A00, #FF9E5E, #C9B6FF);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-sweep:hover, .link-sweep:focus-visible { color: #FF9E5E; transform: translateX(4px); }
+  .link-sweep:hover::after, .link-sweep:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+  .glass-dark { background: rgb(11 10 20 / 0.55); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
+  .glass-light { background: rgb(255 251 247 / 0.78); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
+  .dark .glass-light { background: rgb(20 18 31 / 0.78); }
+
+  /* Frame for sliding rows. contain: paint stops the moving strip from widening the page in Safari. */
+  .marquee-frame { position: relative; width: 100%; max-width: 100vw; overflow: hidden; overflow: clip; contain: paint; isolation: isolate; }
+
+  /* Faint dot texture used by section decorations. Set --dot to an RGB triple. */
+  .dot-texture { background-image: radial-gradient(rgb(var(--dot) / 0.55) 1px, transparent 1.3px); background-size: 22px 22px; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .grain::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+  .mask-fade-x { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
