@@ -3,6 +3,8 @@ import type { Config } from 'tailwindcss'
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './content/**/*.ts'],
   darkMode: 'class',
+  // Hover styles apply only where a real pointer can hover. Stops cards zooming when a finger rests on them while scrolling.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
@@ -43,11 +45,17 @@ const config: Config = {
       keyframes: {
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
         'marquee-rev': { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
+        'aurora-a': { '0%': { transform: 'translate3d(0,0,0) scale(1)' }, '50%': { transform: 'translate3d(8%,6%,0) scale(1.12)' }, '100%': { transform: 'translate3d(-4%,10%,0) scale(1)' } },
+        'aurora-b': { '0%': { transform: 'translate3d(0,0,0) scale(1.05)' }, '50%': { transform: 'translate3d(-10%,-6%,0) scale(0.95)' }, '100%': { transform: 'translate3d(4%,-10%,0) scale(1.1)' } },
+        'aurora-c': { '0%': { transform: 'translate3d(0,0,0)' }, '50%': { transform: 'translate3d(-12%,8%,0)' }, '100%': { transform: 'translate3d(6%,-4%,0)' } },
       },
       animation: {
         marquee: 'marquee 48s linear infinite',
         'marquee-rev': 'marquee-rev 48s linear infinite',
         'marquee-slow': 'marquee 70s linear infinite',
+        'aurora-a': 'aurora-a 26s ease-in-out infinite alternate',
+        'aurora-b': 'aurora-b 32s ease-in-out infinite alternate',
+        'aurora-c': 'aurora-c 38s ease-in-out infinite alternate',
       },
     },
   },

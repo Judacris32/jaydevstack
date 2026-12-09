@@ -3,7 +3,7 @@ import { useId, useRef, type ReactNode } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/cn'
 
-export type AccentVariant = 'marker' | 'glow' | 'band'
+export type AccentVariant = 'marker' | 'glow' | 'band' | 'adaptive'
 
 const EASE_CSS = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
@@ -42,6 +42,7 @@ export function Accent({
           variant === 'marker' && 'text-[rgb(var(--accent))]',
           variant === 'glow' && 'accent-glow',
           variant === 'band' && 'text-night',
+          variant === 'adaptive' && 'text-[rgb(var(--accent))] dark:accent-glow',
         )}
       >
         {children}

@@ -7,7 +7,7 @@ import { Accent, type AccentVariant } from './Accent'
 export { Accent, type AccentVariant } from './Accent'
 
 export const accentFor = (tone: Tone): AccentVariant =>
-  tone === 'night' ? 'glow' : tone === 'default' || tone === 'alt' ? 'marker' : 'band'
+  tone === 'night' ? 'glow' : tone === 'deep' ? 'adaptive' : tone === 'default' || tone === 'alt' ? 'marker' : 'band'
 
 /** Centred section heading: kicker, display title with one accent word, supporting text. */
 export function SectionHeading({
@@ -27,8 +27,8 @@ export function SectionHeading({
 }) {
   const variant = accentFor(tone)
   const kickerColour =
-    tone === 'night' ? 'text-apricot' : tone === 'default' || tone === 'alt' ? 'text-ember-deep dark:text-apricot' : 'text-night/80'
-  const textColour = tone === 'night' ? 'text-cream/70' : tone === 'default' || tone === 'alt' ? 'text-muted' : 'text-night/75'
+    tone === 'night' ? 'text-apricot' : tone === 'default' || tone === 'alt' || tone === 'deep' ? 'text-ember-deep dark:text-apricot' : 'text-night/80'
+  const textColour = tone === 'night' ? 'text-cream/70' : tone === 'default' || tone === 'alt' || tone === 'deep' ? 'text-muted' : 'text-night/75'
   return (
     <div className={cn('mx-auto flex max-w-3xl flex-col items-center text-center', className)}>
       <Reveal>

@@ -6,11 +6,13 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn('mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-12', className)}>{children}</div>
 }
 
-export type Tone = 'default' | 'alt' | 'night' | 'lilac' | 'apricot' | 'ember'
+/** 'deep' follows the theme: bright lilac-cream in light mode, deep plum in dark mode, with the aurora effect. */
+export type Tone = 'default' | 'alt' | 'deep' | 'night' | 'lilac' | 'apricot' | 'ember'
 
 const toneClass: Record<Tone, string> = {
   default: 'bg-bg text-fg',
   alt: 'bg-bg-alt text-fg',
+  deep: 'bg-bg text-fg',
   night: 'bg-night text-cream',
   lilac: 'bg-lilac text-night',
   apricot: 'bg-apricot text-night',
