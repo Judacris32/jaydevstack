@@ -16,7 +16,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0')
 /** Warm canvas with two soft sweeping curves; the same shapes glow faintly on the dark theme. */
 function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#FFF8F2] dark:bg-[#0E0A17]">
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <svg className="absolute -right-[8%] -top-[12%] h-[85%] w-[55%] min-w-[420px]" viewBox="0 0 600 600" fill="none" preserveAspectRatio="xMaxYMin meet">
         <defs>
           <linearGradient id="pr-sweep-a" x1="0" y1="0" x2="1" y2="1">

@@ -8,6 +8,10 @@ import { SectionHeading, Accent } from '@/components/ui/Typography'
 import { Button } from '@/components/ui/Button'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
 import { WhyUs } from '@/components/home/WhyUs'
+import { BadgeCheck, Eye, Gem, ShieldCheck } from 'lucide-react'
+import { ToneCard, alternate } from '@/components/ui/ToneCard'
+
+const VALUE_ICONS = [Gem, ShieldCheck, Eye, BadgeCheck]
 
 export const metadata: Metadata = {
   title: 'About',
@@ -29,9 +33,9 @@ export default function AboutPage() {
           <div className="mx-auto mt-12 grid max-w-6xl items-center gap-10 md:mt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <Reveal>
               <div className="relative mx-auto max-w-md">
-                <div aria-hidden className="absolute -inset-3 rotate-[-3deg] rounded-[2rem] bg-lilac" />
-                <div aria-hidden className="absolute -inset-3 rotate-[2deg] rounded-[2rem] bg-apricot/70" />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-night shadow-lift">
+                <div aria-hidden className="absolute -inset-4 -translate-x-3 rotate-[-4deg] rounded-[2rem] bg-[linear-gradient(160deg,#B79CFF,#7C3AED)] shadow-[0_30px_60px_-30px_rgb(124_58_237/0.7)]" />
+                <div aria-hidden className="absolute -inset-4 translate-x-3 translate-y-2 rotate-[3deg] rounded-[2rem] bg-[linear-gradient(200deg,#FFB27A,#FF6A00)] shadow-[0_30px_60px_-30px_rgb(255_106_0/0.7)]" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-night shadow-lift ring-4 ring-white/80 dark:ring-white/10">
                   <Image src={about.photo} alt="The founder of JayDev Stack" fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
                 </div>
               </div>
@@ -50,9 +54,13 @@ export default function AboutPage() {
                 ))}
               </div>
               <Reveal delay={0.2}>
-                <ul className="mt-7 flex flex-wrap gap-2">
-                  {industries.map((c) => (
-                    <li key={c} className="rounded-full bg-bg-alt px-4 py-1.5 text-sm font-medium dark:bg-night-3">
+                <ul className="mt-8 flex flex-wrap gap-2.5">
+                  {industries.map((c, i) => (
+                    <li
+                      key={c}
+                      className="flex items-center gap-2 rounded-full bg-[#F1EAFF] px-4 py-2 text-sm font-semibold text-night ring-1 ring-[#DED0FF] dark:bg-white/[0.06] dark:text-cream dark:ring-white/10"
+                    >
+                      <BadgeCheck aria-hidden className={i % 2 ? 'h-4 w-4 text-violet dark:text-lilac' : 'h-4 w-4 text-ember'} strokeWidth={2.4} />
                       {c}
                     </li>
                   ))}
@@ -71,16 +79,12 @@ export default function AboutPage() {
             title={(a) => <>Four things that never get {a('skipped')}</>}
             text="The standards behind every project we take on, from the first call to launch day."
           />
-          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+          <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
             {about.values.map((v, i) => (
               <StaggerItem key={v.title}>
-                <div
-                  className="h-full rounded-[1.75rem] p-7 text-night shadow-card"
-                  style={{ background: ['#FF9E5E', '#C9B6FF', '#FFE1CC', '#FF6A00'][i] }}
-                >
-                  <h3 className="font-display text-xl font-extrabold tracking-[-0.025em]">{v.title}</h3>
-                  <p className="mt-3 leading-relaxed text-night/80">{v.text}</p>
-                </div>
+                <ToneCard tint={alternate(i)} icon={VALUE_ICONS[i % VALUE_ICONS.length]} title={v.title}>
+                  {v.text}
+                </ToneCard>
               </StaggerItem>
             ))}
           </Stagger>

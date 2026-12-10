@@ -8,6 +8,7 @@ import { pageHeroes, serviceDetails, everyBuild, engagements } from '@/content/p
 import { projectBySlug } from '@/content/projects'
 import { PageHero } from '@/components/ui/PageHero'
 import { Container, Section } from '@/components/ui/primitives'
+import { ToneCard, alternate } from '@/components/ui/ToneCard'
 import { SectionHeading } from '@/components/ui/Typography'
 import { Button } from '@/components/ui/Button'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
@@ -84,27 +85,23 @@ export default function ServicesPage() {
         </Container>
       </Section>
 
-      <Section tone="lilac" decor="flip">
+      <Section tone="alt" decor="flip">
         <Container>
           <SectionHeading
-            tone="lilac"
+            tone="alt"
             kicker="In every build"
             title={(a) => <>Included as {a('standard', ',')} not as extras</>}
             text="Whatever you are building, these come with it."
           />
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
-            {everyBuild.map((e) => {
+            {everyBuild.map((e, i) => {
               const Icon = BUILD_ICONS[e.icon as keyof typeof BUILD_ICONS] ?? Check
               return (
-              <StaggerItem key={e.title}>
-                <div className="group h-full rounded-3xl bg-cream/85 p-6 shadow-card transition-transform duration-500 hover:-translate-y-1">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-night text-ember transition-colors duration-500 group-hover:bg-ember group-hover:text-night">
-                    <Icon className="h-5 w-5" strokeWidth={2.2} />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-night">{e.title}</h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-night/70">{e.text}</p>
-                </div>
-              </StaggerItem>
+                <StaggerItem key={e.title}>
+                  <ToneCard tint={alternate(i + Math.floor(i / 4))} icon={Icon} title={e.title} size="sm">
+                    {e.text}
+                  </ToneCard>
+                </StaggerItem>
               )
             })}
           </Stagger>

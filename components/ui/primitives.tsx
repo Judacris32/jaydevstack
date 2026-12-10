@@ -6,16 +6,20 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn('mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-12', className)}>{children}</div>
 }
 
-/** 'deep' follows the theme: bright lilac-cream in light mode, deep plum in dark mode, with the aurora effect. */
+/**
+ * Light tones (default, alt, lilac, apricot) follow the theme and get soft corner sweeps.
+ * 'night' is the dark indigo band with glowing arcs in both themes; 'deep' is the same band but follows the theme
+ * (a light version in light mode, the indigo band in dark mode).
+ */
 export type Tone = 'default' | 'alt' | 'deep' | 'night' | 'lilac' | 'apricot' | 'ember'
 
 const toneClass: Record<Tone, string> = {
   default: 'bg-bg text-fg',
   alt: 'bg-bg-alt text-fg',
-  deep: 'bg-bg text-fg',
-  night: 'bg-night text-cream',
-  lilac: 'bg-[#F4EFFF] text-night',
-  apricot: 'bg-[#FFF3EA] text-night',
+  deep: 'bg-bg text-fg dark:bg-[#150D2B] dark:text-cream',
+  night: 'bg-[#150D2B] text-cream',
+  lilac: 'bg-bg text-fg',
+  apricot: 'bg-bg-alt text-fg',
   ember: 'bg-ember text-night',
 }
 

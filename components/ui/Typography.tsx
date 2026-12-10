@@ -6,8 +6,12 @@ import { Accent, type AccentVariant } from './Accent'
 
 export { Accent, type AccentVariant } from './Accent'
 
+const DARK: Tone[] = ['night']
+const LIGHT: Tone[] = ['default', 'alt', 'lilac', 'apricot', 'deep']
+
+/** Dark bands get the ember highlight; light sections get the violet word with an ember underline. */
 export const accentFor = (tone: Tone): AccentVariant =>
-  tone === 'night' ? 'glow' : tone === 'deep' ? 'adaptive' : tone === 'default' || tone === 'alt' ? 'marker' : 'band'
+  DARK.includes(tone) || tone === 'deep' ? 'highlight' : LIGHT.includes(tone) ? 'marker' : 'band'
 
 /** Centred section heading: kicker, display title with one accent word, supporting text. */
 export function SectionHeading({
@@ -29,9 +33,8 @@ export function SectionHeading({
   children?: ReactNode
 }) {
   const variant = accent ?? accentFor(tone)
-  const kickerColour =
-    tone === 'night' ? 'text-apricot' : tone === 'default' || tone === 'alt' || tone === 'deep' ? 'text-ember-deep dark:text-apricot' : 'text-night/80'
-  const textColour = tone === 'night' ? 'text-cream/70' : tone === 'default' || tone === 'alt' || tone === 'deep' ? 'text-muted' : 'text-night/75'
+  const kickerColour = DARK.includes(tone) ? 'text-[#FF8A3D]' : LIGHT.includes(tone) ? 'text-ember-deep dark:text-apricot' : 'text-night/80'
+  const textColour = DARK.includes(tone) ? 'text-cream/75' : LIGHT.includes(tone) ? 'text-muted' : 'text-night/75'
   return (
     <div className={cn('mx-auto flex max-w-3xl flex-col items-center text-center', className)}>
       <Reveal>

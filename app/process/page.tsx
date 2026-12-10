@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { cn } from '@/lib/cn'
 import { pageHeroes, fromYou, glossary } from '@/content/pages'
 import { PageHero } from '@/components/ui/PageHero'
 import { Container, Section } from '@/components/ui/primitives'
@@ -31,28 +32,29 @@ export default function ProcessPage() {
         </Container>
       </Section>
 
-      <Section tone="apricot" decor="flip">
+      <Section tone="alt" decor="flip">
         <Container>
           <SectionHeading
-            tone="apricot"
+            tone="alt"
             kicker="Your part"
             title={(a) => <>What helps us move {a('faster')}</>}
             text="You don't need everything ready on day one. These four things make the biggest difference."
           />
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
-            {fromYou.map((f) => (
+            {fromYou.map((f, i) => (
               <StaggerItem key={f.title}>
-                <div className="h-full overflow-hidden rounded-3xl bg-cream p-6 shadow-card">
-                  {f.image ? (
-                    <div className="relative -mx-6 -mt-6 mb-5 aspect-[4/3] bg-night">
-                      <Image src={f.image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-fg/[0.06] shadow-[0_18px_40px_-24px_rgb(120_50_0/0.3)] transition duration-500 ease-out hover:-translate-y-1.5 dark:bg-night-2 dark:ring-white/10">
+                  {f.image && (
+                    <div className="relative aspect-[4/3] overflow-hidden bg-night">
+                      <Image src={f.image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]" />
                     </div>
-                  ) : (
-                    <span aria-hidden className="block h-1.5 w-10 rounded-full bg-ember" />
                   )}
-                  <h3 className={f.image ? 'font-display text-lg font-bold tracking-[-0.02em] text-night' : 'mt-5 font-display text-lg font-bold tracking-[-0.02em] text-night'}>{f.title}</h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-night/70">{f.text}</p>
-                </div>
+                  <div className="relative -mt-5 flex flex-1 flex-col rounded-t-[1.4rem] bg-card px-6 pb-9 pt-6 dark:bg-night-2">
+                    <h3 className="font-display text-[1.2rem] font-extrabold tracking-[-0.025em]">{f.title}</h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{f.text}</p>
+                  </div>
+                  <span aria-hidden className={cn('absolute inset-x-0 bottom-0 h-[6px] transition-[height] duration-500 group-hover:h-[9px]', i % 2 ? 'bg-[linear-gradient(90deg,#7C3AED,#A27BFF)]' : 'bg-[linear-gradient(90deg,#FF6A00,#FF9E5E)]')} />
+                </article>
               </StaggerItem>
             ))}
           </Stagger>
