@@ -1,6 +1,5 @@
 import { Hero } from '@/components/home/Hero'
 import { SelectedWork } from '@/components/home/SelectedWork'
-import { Services } from '@/components/home/Services'
 import { PhoneFirst } from '@/components/home/PhoneFirst'
 import { WhyUs } from '@/components/home/WhyUs'
 import { Process } from '@/components/home/Process'
@@ -25,7 +24,6 @@ export default function HomePage() {
       <Hero />
       <StackBand />
       <SelectedWork />
-      <Services />
       <PhoneFirst />
       <WhyUs />
       <Process />
