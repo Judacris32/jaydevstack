@@ -16,10 +16,10 @@ export function SectionDecor({ tone, flip = false }: { tone: Tone; flip?: boolea
   if (tone === 'lilac' || tone === 'apricot' || tone === 'ember') {
     return (
       <div aria-hidden className={cn('pointer-events-none absolute inset-0 -z-10', mirror)}>
-        <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_100%_0%,rgb(255_255_255/0.45),transparent_60%),radial-gradient(50%_60%_at_0%_100%,rgb(124_58_237/0.16),transparent_65%)]" />
-        <svg className="absolute -right-10 top-0 h-full w-[60%] opacity-60" viewBox="0 0 600 600" preserveAspectRatio="none">
+        <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_100%_0%,rgb(255_255_255/0.6),transparent_60%),radial-gradient(50%_60%_at_0%_100%,rgb(124_58_237/0.07),transparent_65%)]" />
+        <svg className="absolute -right-10 top-0 h-full w-[60%] opacity-40" viewBox="0 0 600 600" preserveAspectRatio="none">
           <path d="M600 0C470 80 420 200 470 330C520 460 470 540 360 600H600Z" fill="#FFFFFF" fillOpacity="0.22" />
-          <path d="M600 60C500 140 470 250 520 360C560 450 520 530 430 600" fill="none" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="2" />
+          <path d="M600 60C500 140 470 250 520 360C560 450 520 530 430 600" fill="none" stroke="#C9B6FF" strokeOpacity="0.8" strokeWidth="2" />
         </svg>
         <svg className="absolute -bottom-px left-0 h-24 w-full md:h-32" viewBox="0 0 1440 140" preserveAspectRatio="none">
           <path d="M0 90C260 50 460 130 720 100C980 70 1180 20 1440 60V140H0Z" fill="#FFFFFF" fillOpacity="0.18" />

@@ -7,6 +7,7 @@ import { phoneFirst } from '@/content/home'
 import { Container, Section } from '@/components/ui/primitives'
 import { SectionHeading } from '@/components/ui/Typography'
 import { Reveal } from '@/components/motion/Reveal'
+import { LogoWatermark } from '@/components/ui/LogoWatermark'
 
 const ICONS = { zap: Zap, hand: Hand, smartphone: Smartphone, search: Search }
 
@@ -33,8 +34,9 @@ export function PhoneFirst() {
 
   return (
     <Section tone="lilac">
-      <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-white/40 blur-[100px]" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-violet/30 blur-[110px]" />
+      <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-white/60 blur-[100px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-violet/10 blur-[110px]" />
+      <LogoWatermark className="-right-28 top-16 w-[420px] rotate-[-8deg] opacity-[0.06] md:-right-20 md:top-24 md:w-[640px]" />
       <Container className="relative">
         <SectionHeading
           tone="lilac"

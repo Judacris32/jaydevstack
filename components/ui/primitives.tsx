@@ -14,8 +14,8 @@ const toneClass: Record<Tone, string> = {
   alt: 'bg-bg-alt text-fg',
   deep: 'bg-bg text-fg',
   night: 'bg-night text-cream',
-  lilac: 'bg-lilac text-night',
-  apricot: 'bg-apricot text-night',
+  lilac: 'bg-[#F4EFFF] text-night',
+  apricot: 'bg-[#FFF3EA] text-night',
   ember: 'bg-ember text-night',
 }
 
