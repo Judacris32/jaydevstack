@@ -15,6 +15,7 @@ export function SectionHeading({
   title,
   text,
   tone = 'default',
+  accent,
   className,
   children,
 }: {
@@ -22,10 +23,12 @@ export function SectionHeading({
   title: (accent: (word: ReactNode, after?: string) => ReactNode) => ReactNode
   text?: ReactNode
   tone?: Tone
+  /** Overrides the accent style that the tone would pick. */
+  accent?: AccentVariant
   className?: string
   children?: ReactNode
 }) {
-  const variant = accentFor(tone)
+  const variant = accent ?? accentFor(tone)
   const kickerColour =
     tone === 'night' ? 'text-apricot' : tone === 'default' || tone === 'alt' || tone === 'deep' ? 'text-ember-deep dark:text-apricot' : 'text-night/80'
   const textColour = tone === 'night' ? 'text-cream/70' : tone === 'default' || tone === 'alt' || tone === 'deep' ? 'text-muted' : 'text-night/75'
