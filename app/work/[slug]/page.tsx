@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
 import { projects, projectBySlug, GROUP_LABELS } from '@/content/projects'
-import { PageHero } from '@/components/ui/PageHero'
+import { ProjectHero } from '@/components/work/ProjectHero'
 import { Container, Section } from '@/components/ui/primitives'
 import { SectionHeading } from '@/components/ui/Typography'
 import { Button } from '@/components/ui/Button'
@@ -55,12 +55,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHero
+      <ProjectHero
         kicker={p.category}
-        title={[p.title]}
+        title={p.title}
         text={p.summary}
         image={p.cover}
         imagePosition={p.coverPosition ?? 'object-top'}
+        accent={p.accent}
+        host={host}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/work' }, { label: p.title }]}
       >
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -71,7 +73,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             All projects
           </Button>
         </div>
-      </PageHero>
+      </ProjectHero>
 
       {/* Overview */}
       <Section tone="default">
@@ -119,27 +121,6 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </aside>
             </Reveal>
           </div>
-        </Container>
-      </Section>
-
-      {/* Showcase */}
-      <Section tone="night" decor="flip">
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[60rem] -translate-x-1/2 rounded-full blur-[130px]" style={{ background: `${p.accent}40` }} />
-        <Container className="relative">
-          <SectionHeading tone="night" kicker="On screen" title={(a) => <>The first thing {a('visitors')} see</>} />
-          <Reveal className="mx-auto mt-12 max-w-5xl md:mt-14">
-            <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-night-2 shadow-lift">
-              <div className="flex h-10 items-center gap-2 border-b border-white/10 px-4">
-                <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-                <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-                <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-                <span className="ml-3 flex-1 truncate rounded-full bg-white/[0.06] px-4 py-1 text-center text-xs text-cream/50">{host}</span>
-              </div>
-              <div className="relative aspect-[16/7]">
-                <Image src={p.cover} alt={`${p.title} home page`} fill sizes="(min-width: 1024px) 1000px, 100vw" className={`object-cover ${p.coverPosition ?? 'object-top'}`} />
-              </div>
-            </div>
-          </Reveal>
         </Container>
       </Section>
 
